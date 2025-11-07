@@ -1,0 +1,47 @@
+# ezcascades
+
+[![pull requests](https://img.shields.io/github/issues-pr/mb4512/ezcascades.svg)](https://github.com/mb4512/ezcascades/pulls)
+[![issues](https://img.shields.io/github/issues/mb4512/ezcascades.svg)](https://github.com/mb4512/ezcascades/issues/)
+[![l## icense: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
+
+Welcome to the Wiki for the ezcascades script collection. Here, we document the usage and features of the scripts.
+
+*Fri 7 Nov 2025: This Wiki is a work in progress!*
+
+# Features
+
+This is a collection of Python scripts for driving the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps) as a shared library in order to simulate the evolution of microstructure under the influence of irradiation, simulated in the form of highly energetic atomic recoils. Simulation settings (such as file paths, interatomic potential, system size, ...) are specified in json files, allowing for a quick and repeatable simulation setup. 
+
+## High-dose simulations: overlap collision cacades
+
+The `ezcascade.py` script drives high-dose overlap casacade simulation of single element materials and alloys, starting from the pristine crystal or a supplied structure, at thermal or athermal conditions, under displacement or stress constraints. The script enables simulation of large-scale high-dose microstructures through initialisation of multiple non-overlapping recoils per cascade iteration, with each iteration propagating the dose by a fixed dose increment. Supports automated checkpointing and restarting.
+
+This repository comes with a script to convert [SRIM](http://www.srim.org/) electronic stopping tables to the format supported by LAMMPS.
+
+Usage is documented on the **TODO** Wiki page, with example workflows listed in ...**TODO**
+
+## Single cascade simulations
+
+The `geted.py` script ...**TODO**
+
+The `getcasc.py` script ...**TODO**
+
+The `getmelt.py` script ...**TODO**
+
+# Installation
+
+To get started, you need to build LAMMPS with the EXTRA-FIX package for electronic stopping, and optionally with the MANYBODY package to enable embedded atom model potentials (or other for machine-learned potentials). LAMMPS must be compiled as a shared library linked to Python 3+ with the numpy, scipy, and mpi4py packages. See the [LAMMPS documentation](https://docs.lammps.org/Python_head.html) for more information on how to set this up. To avoid compatability issues, the Python environment should be set up with the same modules (compilers, MPI version, ...) used for compiling the LAMMPS shared library. In many HPC systems, you can set up the Python environment locally as a virtual environment, installing the neccessary package via the `pip` command. 
+
+Once LAMMPS is set up, clone this repository
+```shell
+$ git clone https://github.com/mb4512/ezcascades.git
+```
+
+You can test if your Python, mpi4py, LAMMPS environment works with the script **TODO**
+```shell
+$ mpirun -n 4 python tests/mpitest.py 
+```
+Note that some HPC systems do not permit executing parallel processes on the login node. In that case, you can test the configuration by submitting this script as a batch job.
+
+
+
