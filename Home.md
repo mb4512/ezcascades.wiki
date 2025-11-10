@@ -49,5 +49,29 @@ $ mpirun -n 4 python tests/mpitest.py
 ```
 Note that some HPC systems do not permit executing parallel processes on the login node. In that case, you can test the configuration by submitting this script as a batch job.
 
+# Project file structure
+
+This project contains the following files, scripts, and folders:
+
+```
+ezcascades
+├── diag/                       # Holds diagnostic output files from simulations
+├── initial/                    # Contains initial atomic structures (e.g. data.perf10shear.zip) to start simulations from
+├── jobs/                       # Includes job submission scripts (e.g. for HPC schedulers)
+├── json/                       # Stores JSON files (e.g. example_tungsten.json) that define simulation input parameters
+├── lib/                        # Contains helper Python modules and functions (e.g., helperfuncs.py) used by the main script
+├── log/                        # Default directory for storing simulation log files
+├── pkafiles/                   # Stores recoil energy spectra (Primary Knock-on Atom files) used to initiate cascades
+├── stoppingfiles/              # Contains electronic stopping power data tables (e.g., W-W.dat) for different materials
+|   ├── make_stopping_table.py      # Python script for converting SRIM stopping energy table to LAMMPS stopping file format
+|   └── example.sh                  # Example scripts on how to use make_stopping_table.py
+├── LICENSE                     # Software license file (CC0-1.0)
+├── README.md                   # This very README file
+├── ezcascades.py               # Python script for running high-dose overlapping cascade simulations
+├── getcasc.py                  # Python script for running single-cascade defect generation simulations
+├── getmelt.py                  # Python script for running single-cascade melt size simulations
+└── geted.py                    # Python script for running displacement threshold energy simulations
+```
+
 
 
