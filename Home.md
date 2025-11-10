@@ -16,17 +16,23 @@ This is a collection of Python scripts for driving the [LAMMPS Molecular Dynamic
 
 The `ezcascade.py` script drives high-dose overlap casacade simulation of single element materials and alloys, starting from the pristine crystal or a supplied structure, at thermal or athermal conditions, under displacement or stress constraints. The script enables simulation of large-scale high-dose microstructures through initialisation of multiple non-overlapping recoils per cascade iteration, with each iteration propagating the dose by a fixed dose increment. Supports automated checkpointing and restarting.
 
-This repository comes with a script to convert [SRIM](http://www.srim.org/) electronic stopping tables to the format supported by LAMMPS.
+This repository includes a script for converting [SRIM](http://www.srim.org/) electronic stopping tables to the format supported by LAMMPS.
 
-Usage is documented on the **TODO** Wiki page, with example workflows listed in ...**TODO**
+Usage is documented on the **TODO** Wiki page including input parameters and example workflows.
 
 ## Single cascade simulations
 
 The `geted.py` script ...**TODO**
 
+Usage is documented on the **TODO** Wiki page including input parameters and example workflows.
+
 The `getcasc.py` script ...**TODO**
 
+Usage is documented on the **TODO** Wiki page including input parameters and example workflows.
+
 The `getmelt.py` script ...**TODO**
+
+Usage is documented on the **TODO** Wiki page including input parameters and example workflows.
 
 # Installation
 
