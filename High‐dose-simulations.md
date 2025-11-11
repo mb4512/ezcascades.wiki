@@ -66,12 +66,20 @@ Note that the diagnostic files `diag/example_tungsten.out` and `diag/example_tun
 The input file currently supports the following flags:
 
 ### Paths
-* **job_name (string, mandatory)**: Name of this simulation, used as the prefix for exported data and log files, as well as the name of the directory containing exported dump files in the scratch directory. This should be a unique name for every simulation within a given simulation and scratch directory, otherwise data will be overwritten. [Example value: `"job_name: test"`]
-* `potential_path`: Path to directory containing the interatomic potential file (string). Useful when the potentials are stored in a central directory on the given system. [Example setting: `"~/Potentials/"`]
-* `potential`: File name of the interatomic potential to be used for this simualation (string). The potential file should be contained in the `potential_path` directory. [Example setting: `"W_MNB_JPCM17.eam.fs"`.]
-* `scratch_dir`: Path to directory where simulation snapshots can be stored (string). Here, a directory named `job_name` will be created, in which the simulation dump and restart files are stored. On an HPC system, this would typically be the scratch directory. [Example setting: `"/scratch/"`]
-* `sim_dir`: Path to simulation directory (string). Paths to log files, stopping power files, and pka files, are typically given relative to this directory. This is typically the directory containing this repository. [Example setting: `"~/git/ezcascades/"`]
-* `initial`: Path to LAMMPS data or dump file to be used as the initial structure (string). If this is set as `0` or `[]`, the system will be initialised as a single crystal according to the simulation cell settings below.  [Example settings: `"initial/data.perf10shear.data"`, or `0`]. Along with this, the flag `initialtype` is needed, set to either `"dump"` or `"data"`, to specify whether the initial structure is in `LAMMPS` dump or data format.
+* **job_name (string, mandatory)**: Name of this simulation. This is used as the prefix for exported data and log files, as well as the name of the directory containing exported snapshots in the scratch directory. This should be a unique name for every simulation in a given simulation and scratch directory, otherwise data will be overwritten.  
+Example value: `"job_name": "example_tungsten"`
+* **potential_path (string, mandatory)**: Path to directory containing the interatomic potential file. Useful when the potentials are stored in a central directory on your system.  
+Example setting: `"potential_path": "~/Simulations/EAMPotentials/"`
+* **potential (string, mandatory)**: File name of the interatomic potential to be used for this simualation. The potential file should be contained in the **potential_path** directory.  
+Example setting: `"potential": "W_MNB_JPCM17.eam.fs"`
+* **scratch_dir (string, mandatory)**: Path to directory where simulation snapshots will be stored (string). Here, a directory named **job_name** will be created, to which the simulation dump and restart files are written. On an HPC system, this would typically be the scratch directory.  
+Example setting: `"scratch_dir": "/scratch/"`
+* **sim_dir (string, mandatory)**: Path to simulation directory. Paths to log files, stopping power files, and pka files, are typically given relative to this directory. This is typically the directory containing this repository.  
+Example setting: `"sim_dir": "~/git/ezcascades/"`
+* **initial (string or 0, mandatory)**: Path to LAMMPS data or dump file to be used as the initial structure. If this is set to "0", "[]", or any other object Python interprets as False, the system will be initialised as a single crystal according to the simulation cell settings defined below.  
+Example setting: `"initial": "initial/data.perf10shear.data"`, or `"initial": 0`].
+* **initialtype ("dump" or "data", mandatory)**: If **initial** is given, this flag tells the script whether the initial structure snapshot is in LAMMPS "dump" or "data" format.  
+Example setting: `"initialtype": "dump"`
 
 ### Atom properties
 * `composition`: Atomic composition of the system (Python dictionary format), useful for creating random alloys. If an alloy is used, make sure that the element indices in this dictionary are consistent with the order of elements in the interatomic potential file. [Example settings: `{"1":  1.0}` for monoatomic system, or `{"1": 0.094, "2": 0.714, "3": 0.192}` for random alloy with three elements]
