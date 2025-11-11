@@ -26,44 +26,47 @@ mpirun -n 8 python3 ezcascades.py json/example_tungsten.json
 
 As the simulation runs, some output is written to a logfile at `log/example_tungsten.log` (iteration, dose, pxx, pyy, ..., lx, ly, lz). Additionally, dump files are written every few iterations to the scratch directory. When the `simulation_clear` flag is set to zero in `json/example_tungsten.json`, the simulation can be stopped and restarted from the last snapshot. Otherwise, the dump and log files are deleted if the simulation is restarted, leading to a new clean simulation. 
 
-A sample job submission file for the CSD3 system is given in `jobs/data_initial.job`. This job runs cascade simulations from an initial configuration in a 1 million atom system (unzip `initial/data.perf10shear.zip` first).
+A sample job submission file for this simulation for the [CSD3](https://www.csd3.cam.ac.uk/) Sapphire partition is given in `jobs/example_tungsten.job`. Another example is given in `jobs/data_initial.job`, which runs cascade simulations from an initial configuration in a 1 million atom system (unzip `initial/data.perf10shear.zip` first).
 
 ## Important files and files created during the run
 
-Below, we list the relevant files involved in this simulation, including files that have been created as part of the run:
+Below, we list the relevant files involved in the 'example_tungsten' simulation, including files that have been created as part of the run:
 
 ```
 ezcascades
 ├── data/
-|   ├── example_tungsten.0.dump   # Dump snapshot after the 0th cascade iteration
-|   ├── example_tungsten.5.dump   # Dump snapshot after the 5th cascade iteration
+|   ├── example_tungsten.0.dump   # (output) snapshot after system initialisation/equilibration
+|   ├── example_tungsten.1.dump   # (output) snapshot after 1st cascade iteration
+|   ├── example_tungsten.2.dump   # (output) snapshot after 2nd cascade iteration
 |   ├── ...                       
-|   └── example_tungsten.restart  # Latest LAMMPS snapshot in data format for restarting the simulation
+|   └── example_tungsten.restart  # (output) Latest snapshot in data format for restarting the simulation
 ├── diag/                      
-|   ├── example_tungsten.out      # Batch job output file, contains LAMMPS and slurm output
-|   └── example_tungsten.err      # Batch job error file,  contains LAMMPS and slurm errors
+|   ├── example_tungsten.out      # (output) Batch job output file, contains LAMMPS and slurm output
+|   └── example_tungsten.err      # (output) Batch job  error file, contains LAMMPS and slurm errors
 ├── jobs/                       
-|   └── example_tungsten.job      # Batch job submission script (TODO)
+|   └── job/example_tungsten.job  # (script) Batch job submission script (TODO)
 ├── json/                       
-|   └── example_tungsten.json     # Simulation input script, containing file paths and simulation settings
+|   └── example_tungsten.json     # (input) Simulation input script, contains file paths and simulation settings
 ├── log/                        
-|   ├── example_tungsten.log      # Simulation log file containing cascade iteration, dose (dpa), energy, pressure, etc., of each iteration
-|   └── example_tungsten.pka      # Simulation log file of recoil energies drawn from `PKAfile` in the json script
+|   ├── example_tungsten.log      # (output) Log file, contains iteration, dose (dpa), energy, pressure, etc., data for each iteration
+|   └── example_tungsten.pka      # (output) Log file, contains recoil energies drawn from recoil energy file for each iteration
 ├── pkafiles/
-|   └── 100.0eV.pka               # List of recoil energies to draw from, here mono-energetic 100 eV
+|   └── 100.0eV.pka               # (input) List of recoil energies to draw from, here mono-energetic 100 eV
 ├── stoppingfiles/              
-|   └── W-W.dat                   # Electronic stopping file for LAMMPS
-└── ezcascades.py                 # Python script for running high-dose overlapping cascade simulations
+|   └── W-W.dat                   # (input) Electronic stopping file for LAMMPS
+└── ezcascades.py                 # (script) Python script for running high-dose overlapping cascade simulations
 ```
 
-Note that the diagnostic files `example_tungsten.out` and `example_tungsten.err` are only generated if the simulation is submitted as a batch job (`example_tungsten.job`). In that case, the terminal output and error messages generated when running the script will be forwarded to these files.
+Note that the diagnostic files `diag/example_tungsten.out` and `diag/example_tungsten.err` are only generated if the simulation is submitted as a batch job (`example_tungsten.job`). In that case, the terminal output and error messages generated when running the script are forwarded to these files.
 
-## Input parameters
+## Input files
 
-The json input file currently supports the following flags:
+### JSON simulation input file
+
+The input file currently supports the following flags:
 
 ### Paths
-* `job_name`: Name of this simulation (string), used as the prefix for exported data and log files, as well as the name of the directory containing exported dump files in the scratch directory. This should be a unique name for every simulation within a given simulation and scratch directory, otherwise data will be overwritten. [Example setting: `"test"`]
+* **job_name (string, mandatory)**: Name of this simulation, used as the prefix for exported data and log files, as well as the name of the directory containing exported dump files in the scratch directory. This should be a unique name for every simulation within a given simulation and scratch directory, otherwise data will be overwritten. [Example value: `"job_name: test"`]
 * `potential_path`: Path to directory containing the interatomic potential file (string). Useful when the potentials are stored in a central directory on the given system. [Example setting: `"~/Potentials/"`]
 * `potential`: File name of the interatomic potential to be used for this simualation (string). The potential file should be contained in the `potential_path` directory. [Example setting: `"W_MNB_JPCM17.eam.fs"`.]
 * `scratch_dir`: Path to directory where simulation snapshots can be stored (string). Here, a directory named `job_name` will be created, in which the simulation dump and restart files are stored. On an HPC system, this would typically be the scratch directory. [Example setting: `"/scratch/"`]
