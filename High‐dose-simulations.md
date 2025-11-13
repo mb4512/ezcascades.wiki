@@ -93,10 +93,10 @@ Example settings: `"znums": {"1": 74}`, or `"znums": {"1": 28, "2": 26, "3": 24}
 
 ### Data export settings
 
-* **write_data (0 or 1)**: Flag setting whether simulation snapshots are to be exported over the course of the run. The dump files are exported in the path **scratch_dir/job_name/**.  
+* **write_data (0 or 1)**: If set to 1, simulation snapshots will be exported over the course of the run. The dump files are exported in the path **scratch_dir/job_name/**.  
 Example setting: `"write_data": 0` for no, or `"write_data": 1` for yes
-* **simulation_clear (0 or 1)**: Flag whether the simulation should begin with clearing all previous output files. If yes, this will delete all files in **scratch_dir**/**job_name**/, clear the log files **sim_dir**/log/**job_name**.log and **sim_dir**/log/**job_name**.pka, and the simulation will essentially begin fresh. If not, the script will attempt to resume from the most recent snapshot.  
-Example setting: `"simulation_clear": 0`, or `"simulation_clear": 1`
+* **simulation_clear (0 or 1)**: If set to 1, the simulation will begin with deleting all previous snapshots in **scratch_dir**/**job_name**/, clear the log files **sim_dir**/log/**job_name**.log and **sim_dir**/log/**job_name**.pka. This will cause the simulation to start a fresh run. If set to 0, the script will instead look for a restart file (**scratch_dir**/**job_name**/**job_name**.restart) to use as the initial configuration, resume from there, and continue appending to the existing log files, thereby effectively continuing a previous simulation run.  
+Example setting: `"simulation_clear": 0` for continuation, or `"simulation_clear": 1` for new start
 * **export_nth (integer)**: Export a dump snapshot every this many cascade iterations. The snapshot will be exported as file **scratch_dir**/**job_name**/**job_name**.\*.dump", where "\*" refers to the cascade iteration. The approximate dose in units of dpa can be calculated by the prduct of the cascade iteration and **incrementdpa**. It can also be obtained from the log file, where cascade iteration and dose are listed. No dump snapshots are exported if this value is 0.  
 Example setting: `"export_nth": 5`
 
