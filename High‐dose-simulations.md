@@ -67,19 +67,19 @@ The input file currently supports the following flags:
 
 ### Paths
 
-* **job_name (string, mandatory)**: Name of this simulation. This is used as the prefix for exported data and log files, as well as the name of the directory containing exported snapshots in the scratch directory. This should be a unique name for every simulation in a given simulation and scratch directory, otherwise data will be overwritten.  
+* **job_name (string)**: Name of this simulation. This is used as the prefix for exported data and log files, as well as the name of the directory containing exported snapshots in the scratch directory. This should be a unique name for every simulation in a given simulation and scratch directory, otherwise data will be overwritten.  
 Example value: `"job_name": "example_tungsten"`
 * **potential_path (string, mandatory)**: Path to directory containing the interatomic potential file. Useful when the potentials are stored in a central directory on your system.  
 Example setting: `"potential_path": "~/Simulations/EAMPotentials/"`
-* **potential (string, mandatory)**: File name of the interatomic potential to be used for this simualation. The potential file should be contained in the **potential_path** directory.  
+* **potential (string)**: File name of the interatomic potential to be used for this simualation. The potential file should be contained in the **potential_path** directory.  
 Example setting: `"potential": "W_MNB_JPCM17.eam.fs"`
-* **scratch_dir (string, mandatory)**: Path to directory where simulation snapshots will be stored (string). Here, a directory named **job_name** will be created, to which the simulation dump and restart files are written. On an HPC system, this would typically be the scratch directory.  
+* **scratch_dir (string)**: Path to directory where simulation snapshots will be stored (string). Here, a directory named **job_name** will be created, to which the simulation dump and restart files are written. On an HPC system, this would typically be the scratch directory.  
 Example setting: `"scratch_dir": "/scratch/"`
-* **sim_dir (string, mandatory)**: Path to simulation directory. Paths to log files, stopping power files, and pka files, are typically given relative to this directory. This is typically the directory containing this repository.  
+* **sim_dir (string)**: Path to simulation directory. Paths to log files, stopping power files, and pka files, are typically given relative to this directory. This is typically the directory containing this repository.  
 Example setting: `"sim_dir": "~/git/ezcascades/"`
-* **initial (string or 0, mandatory)**: Path to LAMMPS data or dump file to be used as the initial structure. If this is set to "0", "[]", or any other object Python interprets as False, the system will be initialised as a single crystal according to the simulation cell settings defined below.  
+* **initial (string or 0)**: Path to LAMMPS data or dump file to be used as the initial structure. If this is set to "0", "[]", or any other object Python interprets as False, the system will be initialised as a single crystal according to the simulation cell settings defined below.  
 Example setting: `"initial": "initial/data.perf10shear.data"`, or `"initial": 0` for no initial structure].
-* **initialtype ("dump" or "data", mandatory)**: If **initial** is given, this flag tells the script whether the initial structure snapshot is in LAMMPS "dump" or "data" format.  
+* **initialtype ("dump" or "data")**: If **initial** is given, this flag tells the script whether the initial structure snapshot is in LAMMPS "dump" or "data" format.  
 Example setting: `"initialtype": "dump"`
 
 ### Atom properties
@@ -95,16 +95,16 @@ Example settings: `"znums": {"1": 74}`, or `"znums": {"1": 28, "2": 26, "3": 24}
 
 * **write_data (0 or 1)**: Flag setting whether simulation snapshots are to be exported over the course of the run. The dump files are exported in the path **scratch_dir/job_name/**.  
 Example setting: `"write_data": 0` for no, or `"write_data": 1` for yes
-* **simulation_clear (boolean integer)**: Flag whether the simulation should begin with clearing all previous output files. If yes, this will delete all files in `scratch_dir`/`job_name`, clear the log files `sim_dir`/log/`job_name`.log and `sim_dir`/log/`job_name`.pka, and the simulation will essentially begin fresh. If not, the script will attempt to resume from the most recent snapshot.  
+* **simulation_clear (0 or 1)**: Flag whether the simulation should begin with clearing all previous output files. If yes, this will delete all files in **scratch_dir**/**job_name**/, clear the log files **sim_dir**/log/**job_name**.log and **sim_dir**/log/**job_name**.pka, and the simulation will essentially begin fresh. If not, the script will attempt to resume from the most recent snapshot.  
 Example setting: `"simulation_clear": 0`, or `"simulation_clear": 1`
-* **export_nth (integer)**: Export a dump snapshot every this many cascade iterations. The snapshot will be exported as file "`scratch_dir`/`job_name`/`job_name`.*.dump", where "*" refers to the cascade iteration. The approximate dose in units of dpa can be calculated by the prduct of the cascade iteration and `incrementdpa`. If this value is zero, no snapshots are exported.  
+* **export_nth (integer)**: Export a dump snapshot every this many cascade iterations. The snapshot will be exported as file **scratch_dir**/**job_name**/**job_name**.\*.dump", where "\*" refers to the cascade iteration. The approximate dose in units of dpa can be calculated by the prduct of the cascade iteration and **incrementdpa**. It can also be obtained from the log file, where cascade iteration and dose are listed. No dump snapshots are exported if this value is 0.  
 Example setting: `"export_nth": 5`
 
 ### Relaxation settings
 
 * **boxstress (Python dictionary)**: External stress constraints (in GPa) acting on the simulation box. If **temperature** = 0, then the stress is maintained by the method of conjugate gradients after each cascade iteration. If **temperature** > 0.0, then the stress is maintained at all times with a Nose-Hoover barostat. The stress components are represented in LAMMPS format, with the labels "x", "y", "z", "xy", "xz", "yz". If shear components are entered, the simulation box will changed to become triclinic.
 Example setting: "boxstress": `{"x": 1.0, "xy": -0.2}` for externally applied stresses, `{}` for fixed displacement conditions, `{"x": 0, "y": 0, "z": 0, "xy": 0, "xz": 0, "yz": 0}` for completely free relaxation  
-* **runCG (boolean integer)**: Flag whether system is to be relaxed to a local energy minimum after each cascade iteration. If yes, then after completion of a cascade iteration, the atomic velocities are zeroed and the atomic coordinates relaxed using the method of conjugate gradients. Afterwards, depending on the stress constraints on the simulation box (see **boxstress**), another relaxation step may be performed, this time also relaxing box dimensions to reach the given stress constraints. This flag should not be used if **temperature** is larger than zero!  
+* **runCG (0 or 1)**: Flag whether system is to be relaxed to a local energy minimum after each cascade iteration. If 1, then after completion of a cascade iteration, the atomic velocities are zeroed and the atomic coordinates relaxed using the method of conjugate gradients. Afterwards, depending on the stress constraints on the simulation box (see **boxstress**), another relaxation step may be performed, this time also relaxing box dimensions to reach the given stress constraints. This flag should be 0 if a finite temperature run is performed (**temperature** > 0)!  
 Example setting: `"runCG": 0` for no CG relaxation (finite temperature run), or `"runCG": 1` (athermal run)
 * **max_steps (integer)**: Maximum number of conjugate gradient relaxation steps. Some stress constraints may not easily converge. This is to avoid getting stuck. If you do, you may have to play with the relaxation tolerances in the ezcascade.py script.  
 Example setting: `"max_steps": 500000`
@@ -159,7 +159,7 @@ Example setting: `"minruntime": 10.0`
 
 ### Simulation cell settings
 
-The following settings are used to intialise the single crystal if no initial structure (see **initial**) is supplied. The vectors given in **ix**, **iy** and **iz** should form a right-handed basis set. The simulation box is then spanned by the vectors **nx** * **ix**, **ny** * **iy**, and **nz** * **iz**. If the EAM potential specifies an HCP structure, then an orthogonal simulation cell is built. 
+The following settings are used to intialise the single crystal if no initial structure (see **initial**) is supplied. The vectors given in **ix**, **iy** and **iz** should form a right-handed basis set. The simulation box is then spanned by the vectors **nx**\***ix**, **ny**\***iy**, and **nz**\***iz**. If the EAM potential specifies an HCP structure, then an orthogonal simulation cell is built. 
 
 * **nx (float)**: Number of repeats of **ix** lattice vectors.   
 Example setting: `"nx": 100` 
