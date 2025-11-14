@@ -2,7 +2,7 @@
 [![issues](https://img.shields.io/github/issues/mb4512/ezcascades.svg)](https://github.com/mb4512/ezcascades/issues/)
 [![l## icense: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
 
-Welcome to the Wiki for the ezcascades script collection. Here, we document the usage and features of the scripts.
+Welcome to the Wiki for the cascades script collection. Here, we document the usage and features of the scripts.
 
 *Fri 7 Nov 2025: This Wiki is a work in progress!*
 
