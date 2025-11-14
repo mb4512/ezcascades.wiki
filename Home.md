@@ -10,7 +10,7 @@ Welcome to the Wiki for the ezcascades script collection. Here, we document the 
 
 # Features
 
-This is a collection of Python scripts for driving the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps) as a shared library in order to simulate the evolution of microstructure under the influence of irradiation, simulated in the form of highly energetic atomic recoils. Simulation settings (such as file paths, interatomic potential, system size, ...) are specified in json files, allowing for a quick and repeatable simulation setup. 
+This is a collection of Python scripts for driving the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps), compiled as a shared library, in order to simulate the evolution of microstructure under the influence of irradiation, simulated in the form of highly energetic atomic recoils. Simulation settings such as file paths, interatomic potential, system size, etc., are specified in json files, allowing for a quick and repeatable simulation setup. 
 
 ## High-dose simulations: overlap collision cacades
 
@@ -18,7 +18,7 @@ The `ezcascade.py` script drives high-dose overlap casacade simulation of single
 
 This repository includes a script for converting [SRIM](http://www.srim.org/) electronic stopping tables to the format supported by LAMMPS.
 
-Usage is documented on the **TODO** Wiki page including input parameters and example workflows.
+Usage is documented on the [[High‐dose simulations|High‐dose-simulations]] Wiki page, including input parameters and example workflows (*TODO*).
 
 ## Single cascade simulations
 
