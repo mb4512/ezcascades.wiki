@@ -10,6 +10,15 @@ Welcome to the Wiki for the cascades script collection. Here, we document the us
 
 This is a collection of Python scripts for driving the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps), compiled as a shared library, in order to simulate the evolution of microstructure under the influence of irradiation, simulated in the form of highly energetic atomic recoils. Simulation settings such as file paths, interatomic potential, system size, etc., are specified in json files, allowing for a quick and repeatable simulation setup. 
 
+The collection contains the following scripts for high-dose simulations:
+* [[ezcascades.py: high-dose simulations via overlap collision cascades|High‐dose-simulations]]
+* `ezcra.py`: high-dose simulations via the creation-relaxation method
+
+The collection also contains single-cascade scripts
+* `geted.py`:   single-cascade simulations for obtaining displacement threshold statistics
+* `getcasc.py`: single-cascade simulations for obtaining Frenkel pair generation statistics
+* `getmelt.py`: single-cascade simulations for obtaining cascade melt size statistics
+
 ## High-dose simulations: overlap collision cacades
 
 The `ezcascade.py` script drives high-dose overlap casacade simulation of single element materials and alloys, starting from the pristine crystal or a supplied structure, at thermal or athermal conditions, under displacement or stress constraints. The script enables simulation of large-scale high-dose microstructures through initialisation of multiple non-overlapping recoils per cascade iteration, with each iteration propagating the dose by a fixed dose increment. Supports automated checkpointing and restarting.
