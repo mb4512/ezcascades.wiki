@@ -12,7 +12,7 @@ This is a collection of Python scripts for driving the [LAMMPS Molecular Dynamic
 
 The collection contains the following scripts for high-dose simulations:
 * [[ezcascades.py: High-dose simulations via overlap collision cascades|High‐dose:-collision-cacades]]
-* `ezcra.py`: high-dose simulations via the creation-relaxation method
+* [[ezcra.py: High-dose simulations via creation relaxation algorithm|High‐dose:-Creation-relaxation-algorithm]]
 
 The collection also contains single-cascade scripts
 * `geted.py`:   single-cascade simulations for obtaining displacement threshold statistics
