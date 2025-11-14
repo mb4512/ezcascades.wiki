@@ -19,27 +19,49 @@ The collection also contains single-cascade scripts
 * `getcasc.py`: single-cascade simulations for obtaining Frenkel pair generation statistics
 * `getmelt.py`: single-cascade simulations for obtaining cascade melt size statistics
 
-## High-dose simulations: overlap collision cacades
+## High-dose simulations
 
-The `ezcascade.py` script drives high-dose overlap casacade simulation of single element materials and alloys, starting from the pristine crystal or a supplied structure, at thermal or athermal conditions, under displacement or stress constraints. The script enables simulation of large-scale high-dose microstructures through initialisation of multiple non-overlapping recoils per cascade iteration, with each iteration propagating the dose by a fixed dose increment. Supports automated checkpointing and restarting.
+### Overlap collision cacades
+
+The **ezcascade.py** script drives high-dose overlap casacade simulation of single element materials and alloys, starting from the pristine crystal or a supplied structure, at thermal or athermal conditions, under displacement or stress constraints. The script enables simulation of large-scale high-dose microstructures through initialisation of multiple non-overlapping recoils per cascade iteration, with each iteration propagating the dose by a fixed dose increment. Supports automated checkpointing and restarting.
 
 This repository includes a script for converting [SRIM](http://www.srim.org/) electronic stopping tables to the format supported by LAMMPS.
 
 Usage is documented on the [[High‐dose simulations|High‐dose-simulations]] Wiki page, including input parameters and example workflows (*TODO*).
 
+### Creation relaxation algorithm
+
+The **ezcra.py** script drives high-dose simulations much like the **ezcascades.py**, however here this is done using the [creation relaxation algorithm](https://doi.org/10.1103/PhysRevMaterials.4.023605) (CRA). In CRA, irradiation is simulated by displacing randomly selected atoms to random positions in the system, thereby generating a Frenkel pair. In between displacements, the system is relaxed using the method of conjugate gradients. These simulations are athermal, i.e. the temperature must be 0.
+ 
+Usage is documented on the [[Creation relaxation algorithm|Creation-relaxation-algorithm]] Wiki page, including input parameters and example workflows (*TODO*).
+
 ## Single cascade simulations
 
-The `geted.py` script ...**TODO**
+### Displacement threshold statistics
 
-Usage is documented on the **TODO** Wiki page including input parameters and example workflows.
+The **geted.py** script drives single-cascade simulations for sampling displacement threshold energies. The script drives multiple LAMMPS instances in parallel, with each instance running on a single thread. The user specifies a range of recoil energies to sample and the number of samples. A randomly chosen atom in the system is displaced in a random direction. After some propagation, the system is relaxed using the method of conjugate gradients, after which the script the recoil energy, the recoil kick direction, and the number of resultant Frenkel pairs. 
 
-The `getcasc.py` script ...**TODO**
+The script supports single element materials and alloys. Regarding alloys, note that the script presently does not report the atomic species of the displaced or interstitial atom, and hence only system-averaged displacement threshold energies can be inferred.
 
-Usage is documented on the **TODO** Wiki page including input parameters and example workflows.
+This repository includes a Jupyter Notebook (TODO) for analysing the resultant data, accounting for bcc, fcc, and hcp crystal symmetries.
 
-The `getmelt.py` script ...**TODO**
+Usage is documented on the [[Displacement threshold energy script|Displacement-threshold-energy]] Wiki page, including input parameters and example workflows (*TODO*).
 
-Usage is documented on the **TODO** Wiki page including input parameters and example workflows.
+### Frenkel pair generation statistics
+
+The **getcasc.py** script drives single-cascade simulations for obtaining Frenkel pair generation statistics as needed for the [arc-dpa](https://doi.org/10.1038/s41467-018-03415-5) or [modified arc-dpa](https://doi.org/10.1103/PhysRevMaterials.5.073602) model. The user specifies the recoil energy and desired standard error, and the script will perform cascade simulations until its has generated enough Frenkel pair data to reach the specified standard error. The Frenkel pairs are obtained with Wigner-Seitz analysis.
+
+This repository includes a Jupyter Notebook (TODO) for analysing the resultant data and extracting the arc-dpa parameters. Note that **geted.py** should be ran first to obtain the minimum and average displacement threshold energies, as they are not free parameters. 
+
+Usage is documented on the [[Frenkel pair generation script|Frenkel-pair-generation]] Wiki page, including input parameters and example workflows (*TODO*).
+
+### Cascade melt size statistics
+
+The **getmelt.py** script drives single-cascade simulations for obtaining statistics on the maximum size of the molten region as needed for the [high-dose vacancy saturation](https://doi.org/10.1038/s41598-022-27087-w) model. The user specifies the recoil energy and the script will perform cascade simulations. The size of the melt is identified by filtering out atoms in a [crystalline state](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-27087-w/MediaObjects/41598_2022_27087_MOESM1_ESM.pdf).
+
+This repository includes a Jupyter Notebook (TODO) for analysing the resultant data and extracting the melt parameters. Note that **geted.py** should be ran first to obtain the minimum and average displacement threshold energies, as they are not free parameters. 
+
+Usage is documented on the [[Cascade melt size script|cascade-melt-size]] Wiki page, including input parameters and example workflows (*TODO*).
 
 # Installation
 
