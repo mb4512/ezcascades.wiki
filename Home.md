@@ -11,7 +11,7 @@ Welcome to the Wiki for the cascades script collection. Here, we document the us
 This is a collection of Python scripts for driving the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps), compiled as a shared library, in order to simulate the evolution of microstructure under the influence of irradiation, simulated in the form of highly energetic atomic recoils. Simulation settings such as file paths, interatomic potential, system size, etc., are specified in json files, allowing for a quick and repeatable simulation setup. 
 
 The collection contains the following scripts for high-dose simulations:
-* [[ezcascades.py: High-dose simulations via overlap collision cascades|High‐dose:-Overlap-collision-cacades]]
+* [[ezcascades.py: High-dose simulations via overlap collision cascades|High‐dose:-collision-cacades]]
 * `ezcra.py`: high-dose simulations via the creation-relaxation method
 
 The collection also contains single-cascade scripts
@@ -27,7 +27,7 @@ The **ezcascade.py** script drives high-dose overlap casacade simulation of sing
 
 This repository includes a script for converting [SRIM](http://www.srim.org/) electronic stopping tables to the format supported by LAMMPS.
 
-Usage is documented on the [[High‐dose simulations|High‐dose-simulations]] Wiki page.
+Usage is documented on the [[High‐dose simulations|High‐dose:-collision-cacades]] Wiki page.
 
 ### Creation relaxation algorithm
 
