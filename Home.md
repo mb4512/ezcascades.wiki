@@ -84,6 +84,7 @@ This project contains the following files, scripts, and folders:
 
 ```
 ezcascades
+├── analysis/                   # Contains example Jupyter analysis scripts for single cascade simulations
 ├── diag/                       # Holds diagnostic output files from simulations
 ├── initial/                    # Contains initial atomic structures (e.g. data.perf10shear.zip) to start simulations from
 ├── jobs/                       # Includes job submission scripts (e.g. for HPC schedulers)
