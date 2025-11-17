@@ -1,17 +1,19 @@
 # ezcra.py
 
-LAMMPS Python script for simulating high-dose irradiation damage via the creation relaxation algorithm
+LAMMPS Python script for simulating high-dose irradiation damage via the Creation Relaxation Algorithm (CRA)
 
 Full details of the method are available at:
-* Original work (2020): [10.1103/PhysRevMaterials.4.023605](https://doi.org/10.1103/PhysRevMaterials.4.023605)
-* Multiple insertions at once (2020): [...](...)
-* Application to Zirconium (2020): [...](...)
+* Microscopic structure of a heavily irradiated material (2020): [10.1103/PhysRevMaterials.4.023605](https://doi.org/10.1103/PhysRevMaterials.4.023605)
+
+Example applications are listed below:
+* Lattice strains in tungsten (2020): [10.1103/PhysRevLett.125.225503](https://doi.org/10.1103/PhysRevLett.125.225503)
+* Dislocation density transient in Zirconium (2020): [10.1016/j.ijplas.2023.103590](https://doi.org/10.1016/j.ijplas.2023.103590)
 
 ## Features
 
 The `ercra.py` script drives the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps) to simulate the evolution of microstructure under the influence of irradiation, simulated with the Creation Relaxation Algorithm (CRA). In CRA, radiation damage is simulated by displacing randomly chosen atoms to random locations in the system, thereby generating Frenkel pairs. After displacing the atoms, the system is relaxed using the method of conjugate gradients. 
 
-This method is about 50 times faster than collision cascades, allowing for a rapid qualitative exploration of high-dose radiation effects. This type of damage generation method has no concept of recoil energies, and hence misses out on any athermal annealing by the cascade heat spikes. The resultant microstructures are therefore especially dense in defects in manner comparable to irradiation with very low recoil energies (c.f. 2% vacancy content in CRA vs. 0.3% vacancy content with 10keV recoils in tungsten vs. 1% vacancy content with 100eV recoils in tungsten, [see this work](https://doi.org/10.1038/s41598-022-27087-w)).
+This method is about 50 times faster than collision cascades, allowing for a rapid qualitative exploration of high-dose radiation effects. In this method, Frenkel pairs are directly generated without any cascade heat spike or other thermal annealing effect. The resultant microstructures are therefore particularly dense in defects in manner comparable to irradiation with very low recoil energies (c.f. 2% vacancy content in CRA vs. 0.3% vacancy content with 10keV recoils in tungsten vs. 1% vacancy content with 100eV recoils in tungsten, [see this work](https://doi.org/10.1038/s41598-022-27087-w)).
 
 This script supports the simulation of single element materials and alloys, starting from the pristine crystal or a supplied structure, under displacement or stress constraints. The script enables simulation of large-scale high-dose microstructures through initialisation of multiple displacement events per creation-relaxation iteration, with each iteration propagating the dose by a fixed dose increment. 
 
