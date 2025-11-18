@@ -27,13 +27,13 @@ The **ezcascade.py** script drives high-dose overlap casacade simulation of sing
 
 This repository includes a script for converting [SRIM](http://www.srim.org/) electronic stopping tables to the format supported by LAMMPS.
 
-Usage is documented on the [[High‐dose simulations|High‐dose:-collision-cacades]] Wiki page.
+Usage is documented on the [[High‐dose simulations: Collision cascades|High‐dose:-collision-cacades]] Wiki page.
 
 ### Creation relaxation algorithm
 
 The **ezcra.py** script drives high-dose simulations much like the **ezcascades.py**, however here this is done using the [creation relaxation algorithm](https://doi.org/10.1103/PhysRevMaterials.4.023605) (CRA). In CRA, irradiation is simulated by displacing randomly selected atoms to random positions in the system, thereby generating a Frenkel pair. In between displacements, the system is relaxed using the method of conjugate gradients. These simulations are athermal, i.e. the temperature must be 0.
  
-Usage is documented on the [[Creation relaxation algorithm|Creation-relaxation-algorithm]] Wiki page.
+Usage is documented on the [[High-dose simulations: Creation relaxation algorithm|Creation-relaxation-algorithm]] Wiki page.
 
 ## Single cascade simulations
 
