@@ -15,7 +15,7 @@ The collection contains the following scripts for high-dose simulations:
 * [[ezcra.py: High-dose simulations via creation relaxation algorithm|High‐dose:-Creation-relaxation-algorithm]]
 
 The collection also contains single-cascade scripts:
-* `geted.py`:   single-cascade simulations for obtaining displacement threshold statistics
+* [[geted.py: Single-cascade simulations for obtaining displacement threshold statistics|Single-cascade:-Displacement-threshold-statistics]]
 * `getcasc.py`: single-cascade simulations for obtaining Frenkel pair generation statistics
 * `getmelt.py`: single-cascade simulations for obtaining cascade melt size statistics
 
