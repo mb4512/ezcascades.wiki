@@ -43,7 +43,7 @@ The **geted.py** script drives single-cascade simulations for sampling displacem
 
 The script supports single element materials and alloys. Regarding alloys, note that the script presently does not report the atomic species of the displaced or interstitial atom, and hence only system-averaged displacement threshold energies can be inferred.
 
-This repository includes a Jupyter Notebook (TODO) for analysing the resultant data, accounting for bcc, fcc, and hcp crystal symmetries.
+This repository includes a Jupyter Notebook (`./analysis/edenergy-pure.ipynb` and `./analysis/edenergy-alloy.ipynb`) for analysing the resultant data, accounting for bcc, fcc, and hcp crystal symmetries.
 
 Usage is documented on the [[Displacement threshold energy script|Displacement-threshold-energy]] Wiki page.
 
@@ -51,7 +51,7 @@ Usage is documented on the [[Displacement threshold energy script|Displacement-t
 
 The **getcasc.py** script drives single-cascade simulations for obtaining Frenkel pair generation statistics as needed for the [arc-dpa](https://doi.org/10.1038/s41467-018-03415-5) or [modified arc-dpa](https://doi.org/10.1103/PhysRevMaterials.5.073602) model. The user specifies the recoil energy and desired standard error, and the script will perform cascade simulations until its has generated enough Frenkel pair data to reach the specified standard error. The Frenkel pairs are obtained with Wigner-Seitz analysis.
 
-This repository includes a Jupyter Notebook (TODO) for analysing the resultant data and extracting the arc-dpa parameters. Note that **geted.py** should be ran first to obtain the minimum and average displacement threshold energies, as they are not free parameters. 
+This repository includes a Jupyter Notebook (`./analysis/cascade-pure.ipynb` and `./analysis/cascade-alloy.ipynb`) for analysing the resultant data and extracting the arc-dpa parameters. Note that **geted.py** should be ran first to obtain the minimum and average displacement threshold energies, as they are not free parameters. 
 
 Usage is documented on the [[Frenkel pair generation script|Frenkel-pair-generation]] Wiki page.
 
@@ -59,49 +59,7 @@ Usage is documented on the [[Frenkel pair generation script|Frenkel-pair-generat
 
 The **getmelt.py** script drives single-cascade simulations for obtaining statistics on the maximum size of the molten region as needed for the [high-dose vacancy saturation](https://doi.org/10.1038/s41598-022-27087-w) model. The user specifies the recoil energy and the script will perform cascade simulations. The size of the melt is identified by filtering out atoms in a [crystalline state](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-27087-w/MediaObjects/41598_2022_27087_MOESM1_ESM.pdf).
 
-This repository includes a Jupyter Notebook (TODO) for analysing the resultant data and extracting the melt parameters. Note that **geted.py** should be ran first to obtain the minimum and average displacement threshold energies, as they are not free parameters. 
+This repository includes a Jupyter Notebook (`./analysis/cascade-pure.ipynb` and `./analysis/cascade-alloy.ipynb`) for analysing the resultant data and extracting the melt parameters. Note that **geted.py** should be ran first to obtain the minimum and average displacement threshold energies, as they are not free parameters. 
 
 Usage is documented on the [[Cascade melt size script|cascade-melt-size]] Wiki page.
-
-# Installation
-
-To get started, you need to build LAMMPS with the EXTRA-FIX package for electronic stopping, and optionally with the MANYBODY package to enable embedded atom model potentials (or other for machine-learned potentials). LAMMPS must be compiled as a shared library linked to Python 3+ with the numpy, scipy, and mpi4py packages. See the [LAMMPS documentation](https://docs.lammps.org/Python_head.html) for more information on how to set this up. To avoid compatability issues, the Python environment should be set up with the same modules (compilers, MPI version, ...) used for compiling the LAMMPS shared library. In many HPC systems, you can set up the Python environment locally as a virtual environment, installing the neccessary package via the `pip` command. 
-
-Once LAMMPS is set up, clone this repository
-```shell
-$ git clone https://github.com/mb4512/ezcascades.git
-```
-
-You can test if your Python, mpi4py, LAMMPS environment works with the script **TODO**
-```shell
-$ mpirun -n 4 python tests/mpitest.py 
-```
-Note that some HPC systems do not permit executing parallel processes on the login node. In that case, you can test the configuration by submitting this script as a batch job.
-
-# Project file structure
-
-This project contains the following files, scripts, and folders:
-
-```
-ezcascades
-├── analysis/                   # Contains example Jupyter analysis scripts for single cascade simulations
-├── diag/                       # Holds diagnostic output files from simulations
-├── initial/                    # Contains initial atomic structures (e.g. data.perf10shear.zip) to start simulations from
-├── jobs/                       # Includes job submission scripts (e.g. for HPC schedulers)
-├── json/                       # Stores JSON files (e.g. example_tungsten.json) that define simulation input parameters
-├── lib/                        # Contains helper Python modules and functions (e.g., helperfuncs.py) used by the main script
-├── log/                        # Default directory for storing simulation log files
-├── pkafiles/                   # Stores recoil energy spectra (Primary Knock-on Atom files) used to initiate cascades
-├── stoppingfiles/              # Contains electronic stopping power data tables (e.g., W-W.dat) for different materials
-|   ├── make_stopping_table.py      # Python script for converting SRIM stopping energy table to LAMMPS stopping file format
-|   └── example.sh                  # Example scripts on how to use make_stopping_table.py
-├── LICENSE                     # Software license file (CC0-1.0)
-├── README.md                   # This very README file
-├── ezcascades.py               # Python script for running high-dose overlapping cascade simulations
-├── getcasc.py                  # Python script for running single-cascade defect generation simulations
-├── getmelt.py                  # Python script for running single-cascade melt size simulations
-└── geted.py                    # Python script for running displacement threshold energy simulations
-```
-
-
 
