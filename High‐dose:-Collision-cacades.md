@@ -18,7 +18,7 @@ The script writes regular log and restart files from which the simulation can be
 
 ## Running the code
 
-To start an example overlapping cascade simulation in tungsten from the terminal, first ensure that a tungsten EAM potential is available, for example taken from the [NIST Interatomic Potentials repository](https://www.ctcms.nist.gov/potentials/). The following example requires the `W_MNB_JPCM17.eam.fs` potential by [Mason et al. (2017)](https://doi.org/10.1088/1361-648X/aa9776). Then run the script as follows:
+To start an example overlapping cascade simulation in tungsten from the terminal, first ensure that a tungsten EAM potential is available, for example taken from the [NIST Interatomic Potentials repository](https://www.ctcms.nist.gov/potentials/). The following example requires the `W_MNB_JPCM17.eam.fs` potential by [Mason et al. (2017)](https://doi.org/10.1088/1361-648X/aa9776). Update the path to the potential in `json/example_tungsten.json`, then run the script as follows:
 
 ```
 mpirun -n 8 python3 ezcascades.py json/example_tungsten.json
