@@ -1,6 +1,6 @@
 # getmelt.py
 
-LAMMPS Python script for simulating cascade heat spike size statistics
+LAMMPS Python script for simulating cascade melt size statistics
 
 ## Features
 
@@ -47,7 +47,7 @@ ezcascades
 |   └── ...                              
 ├── stoppingfiles/              
 |   └── NiFeCr.dat                       # (input) Electronic stopping file for LAMMPS
-└── getcasc.py                           # (script) Python script for running displacement threshold energy simulations
+└── getmelt.py                           # (script) Python script for running melt size simulations
 ```
 
 Note that the diagnostic files `diag/NiFeCr_melting.out` and `diag/NiFeCr_melting.err` are only generated if the simulation is submitted as a batch job (`NiFeCr_melting.job`). In that case, the terminal output and error messages generated when running the script are forwarded to these files.
