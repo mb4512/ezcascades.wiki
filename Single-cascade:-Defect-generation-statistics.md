@@ -14,13 +14,13 @@ This repository includes a Jupyter Notebook (./analysis/cascade-pure.ipynb and .
 
 ## Running the code
 
-To start an example cascade run in an alloy, first ensure that the NiFeCr potential is available, here taken from the [NIST Interatomic Potentials repository](https://www.ctcms.nist.gov/potentials/). The following example requires the `FeNiCr_ArturV3.eam` potential by [Béland et al. (2017)](https://doi.org/10.1016/j.cpc.2017.05.001). Update the path to the potential in `json/NiFeCr_edsample.json`, then run the script as follows:
+To start an example cascade run in an alloy, first ensure that the NiFeCr potential is available, here taken from the [NIST Interatomic Potentials repository](https://www.ctcms.nist.gov/potentials/). The following example requires the `FeNiCr_ArturV3.eam` potential by [Béland et al. (2017)](https://doi.org/10.1016/j.cpc.2017.05.001). Update the path to the potential in `json/NiFeCr_fpsample.json`, then run the script as follows:
 
 ```
 mpirun -n 8 python3 getcasc.py json/NiFeCr_fpsample.json -epka 1000.0 -bdim 32 32 32
 ```
 
-While simulation settings, alloy composition, and file paths are already given the json/NiFeCr_edsample.json file, these simulations take in additional command line parameters. The above command will perform single-cascade simulations with 1000 eV recoil energy (`epka`) in a system of size 32x32x32 (`bdim`) until the desired standard error (default value: 5%) in the mean number of generated Frenkel pairs is reached.
+While simulation settings, alloy composition, and file paths are already given the json/NiFeCr_fpsample.json file, these simulations take in additional command line parameters. The above command will perform single-cascade simulations with 1000 eV recoil energy (`epka`) in a system of size 32x32x32 (`bdim`) until the desired standard error (default value: 5%) in the mean number of generated Frenkel pairs is reached.
 
 As the simulation runs, the resultant number of interstitials and vacancies is appended to a logfile at `log/NiFeCr_fpsample.1000.0eV.log`. The simulation can be stopped and restarted at any time. The script checks if the desired tolerance has already been reached and may terminate the simulation.
 
