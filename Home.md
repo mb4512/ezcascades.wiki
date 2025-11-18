@@ -39,7 +39,7 @@ Usage is documented on the [[High-dose simulations: Creation relaxation algorith
 
 ### Displacement threshold statistics
 
-The **geted.py** script drives single-cascade simulations for sampling displacement threshold energies. The script drives multiple LAMMPS instances in parallel, with each instance running on a single thread. The user specifies a range of recoil energies to sample and the number of samples. A randomly chosen atom in the system is displaced in a random direction. After some propagation, the system is relaxed using the method of conjugate gradients, after which the script the recoil energy, the recoil kick direction, and the number of resultant Frenkel pairs. 
+The **geted.py** script drives single-cascade simulations for sampling displacement threshold energies. The script drives multiple LAMMPS instances in parallel, with each instance running on a single thread. The user specifies a range of recoil energies to sample and the number of samples. A randomly chosen atom in the system is displaced in a random direction. After some propagation, the system is relaxed using the method of conjugate gradients, after which the script writes the recoil energy, the recoil kick direction, and the number of resultant Frenkel pairs to a log file.
 
 The script supports single element materials and alloys. Regarding alloys, note that the script presently does not report the atomic species of the displaced or interstitial atom, and hence only system-averaged displacement threshold energies can be inferred.
 
