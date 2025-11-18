@@ -85,13 +85,13 @@ Example settings: `"znums": {"1": 74}`, or `"znums": {"1": 28, "2": 26, "3": 24}
 ### Relaxation settings
 
 * **freebox (list containing elements ["x", "y", "z"])**: The box dimensions listed here will be relaxed to the stress specified in *boxstress* before the simulation. This is useful if an alloy is sampled. Non-orthogonal simulation boxes are presently not supported.  
-Example setting: "freebox": `["x", "y", "z"]` for free relaxation, `[]` for fixed displacement conditions
+Example setting: `"freebox": ["x", "y", "z"]` for free relaxation, `"freebox": []` for fixed displacement conditions
 
 * **boxstress (3x1 list of floats)**: Simulation box stresses in x, y, and z direction (GPa). This flag specifies external stresses to which the system dimensions is relaxed, if specified with the **freebox**. If **boxstress** is not given, then a default value of [0.0, 0.0, 0.0] will be used. Non-orthogonal simulation boxes are presently not supported.  
-Example setting: "boxstress": `[0.0, 0.0, 0.0]`
+Example setting: `"boxstress": [0.0, 0.0, 0.0]`
 
 * **runCG (0 or 1)**: Flag whether system is to be relaxed to a local energy minimum after the cascade simulation. If 1, then after completion of a cascade iteration, the atomic velocities are zeroed and the atomic coordinates relaxed using the method of conjugate gradients. The Wigner-Seitz defect analysis is performed afterwards.  
-Example setting: `"runCG": 1` for CG relaxation`, or "runCG": 0` for no CG relaxation
+Example setting: `"runCG": 1` for CG relaxation, or `"runCG": 0` for no CG relaxation
 
 * **max_steps (integer)**: Maximum number of conjugate gradient relaxation steps.  
 Example setting: `"max_steps": 500000`
