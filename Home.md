@@ -4,8 +4,6 @@
 
 Welcome to the Wiki for the cascades script collection. Here, we document the usage and features of the scripts.
 
-*Fri 7 Nov 2025: This Wiki is a work in progress!*
-
 # Features
 
 This is a collection of Python scripts for driving the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps), compiled as a shared library, in order to simulate the evolution of microstructure under the influence of irradiation, simulated in the form of highly energetic atomic recoils. Simulation settings such as file paths, interatomic potential, system size, etc., are specified in json files, allowing for a quick and repeatable simulation setup. 
@@ -16,8 +14,8 @@ The collection contains the following scripts for high-dose simulations:
 
 The collection also contains single-cascade scripts:
 * [[geted.py: Single-cascade simulations for obtaining displacement threshold statistics|Single-cascade:-Displacement-threshold-statistics]]
-* `getcasc.py`: single-cascade simulations for obtaining Frenkel pair generation statistics
-* `getmelt.py`: single-cascade simulations for obtaining cascade melt size statistics
+* [[getcasc.py: Single-cascade simulations for obtaining Frenkel pair generation statistics|Single cascade:-Defect-generation-statistics]]
+* [[getmelt.py: Single-cascade simulations for obtaining melt size statistics|Single cascade:-Melt-size-statistics]]
 
 ## High-dose simulations
 
@@ -27,13 +25,13 @@ The **ezcascade.py** script drives high-dose overlap casacade simulation of sing
 
 This repository includes a script for converting [SRIM](http://www.srim.org/) electronic stopping tables to the format supported by LAMMPS.
 
-Usage is documented on the [[High‐dose simulations: Collision cascades|High‐dose:-collision-cacades]] Wiki page.
+Usage is documented on the [[Collision cascades script|High‐dose:-collision-cacades]] Wiki page.
 
 ### Creation relaxation algorithm
 
 The **ezcra.py** script drives high-dose simulations much like the **ezcascades.py**, however here this is done using the [creation relaxation algorithm](https://doi.org/10.1103/PhysRevMaterials.4.023605) (CRA). In CRA, irradiation is simulated by displacing randomly selected atoms to random positions in the system, thereby generating a Frenkel pair. In between displacements, the system is relaxed using the method of conjugate gradients. These simulations are athermal, i.e. the temperature must be 0.
  
-Usage is documented on the [[High-dose simulations: Creation relaxation algorithm|Creation-relaxation-algorithm]] Wiki page.
+Usage is documented on the [[Creation relaxtion algorithm script|High‐dose:-Creation-relaxation-algorithm]] Wiki page.
 
 ## Single cascade simulations
 
@@ -45,7 +43,7 @@ The script supports single element materials and alloys. Regarding alloys, note 
 
 This repository includes a Jupyter Notebook (`./analysis/edenergy-pure.ipynb` and `./analysis/edenergy-alloy.ipynb`) for analysing the resultant data, accounting for bcc, fcc, and hcp crystal symmetries.
 
-Usage is documented on the [[Displacement threshold energy script|Displacement-threshold-energy]] Wiki page.
+Usage is documented on the [[Displacement threshold energy script|Single-cascade:-Displacement-threshold-statistics]] Wiki page.
 
 ### Frenkel pair generation statistics
 
@@ -53,7 +51,7 @@ The **getcasc.py** script drives single-cascade simulations for obtaining Frenke
 
 This repository includes a Jupyter Notebook (`./analysis/cascade-pure.ipynb` and `./analysis/cascade-alloy.ipynb`) for analysing the resultant data and extracting the arc-dpa parameters. Note that **geted.py** should be ran first to obtain the minimum and average displacement threshold energies, as they are not free parameters. 
 
-Usage is documented on the [[Frenkel pair generation script|Frenkel-pair-generation]] Wiki page.
+Usage is documented on the [[Defect generation statistics script|Single cascade:-Defect-generation-statistics]] Wiki page.
 
 ### Cascade melt size statistics
 
@@ -61,5 +59,5 @@ The **getmelt.py** script drives single-cascade simulations for obtaining statis
 
 This repository includes a Jupyter Notebook (`./analysis/cascade-pure.ipynb` and `./analysis/cascade-alloy.ipynb`) for analysing the resultant data and extracting the melt parameters. Note that **geted.py** should be ran first to obtain the minimum and average displacement threshold energies, as they are not free parameters. 
 
-Usage is documented on the [[Cascade melt size script|cascade-melt-size]] Wiki page.
+Usage is documented on the [[Melt size statistics script|Single cascade:-Melt-size-statistics]] Wiki page.
 
