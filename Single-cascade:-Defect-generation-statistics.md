@@ -22,7 +22,7 @@ mpirun -n 8 python3 getcasc.py json/NiFeCr_fpsample.json -epka 1000.0 -bdim 32 3
 
 While simulation settings, alloy composition, and file paths are already given the json/NiFeCr_edsample.json file, these simulations take in additional command line parameters. The above command will perform single-cascade simulations with 1000 eV recoil energy (`epka`) in a system of size 32x32x32 (`bdim`) until the desired standard error (default value: 5%) in the mean number of generated Frenkel pairs is reached.
 
-As the simulation runs, the resultant number of Frenkel pairs is appended to a logfile at `log/NiFeCr_fpsample.1000.0eV.log`. The simulation can be stopped and restarted at any time. The script checks if the desired tolerance has already been reached and may terminate the simulation.
+As the simulation runs, the resultant number of interstitials and vacancies is appended to a logfile at `log/NiFeCr_fpsample.1000.0eV.log`. The simulation can be stopped and restarted at any time. The script checks if the desired tolerance has already been reached and may terminate the simulation.
 
 A sample job submission file for this simulation for the [CSD3](https://www.csd3.cam.ac.uk/) Sapphire partition is given in `jobs/NiFeCr_fpsample.job`, including some example energy sampling ranges. 
 
