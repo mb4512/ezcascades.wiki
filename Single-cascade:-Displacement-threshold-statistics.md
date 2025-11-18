@@ -57,13 +57,13 @@ The input file currently supports the following flags:
 ### Paths
 
 * **job_name (string)**: Name of this simulation. This is used as the prefix for exported data and log files, as well as the name of the directory containing exported snapshots in the scratch directory. This should be a unique name for every simulation in a given simulation and scratch directory, otherwise data will be overwritten.  
-Example value: `"job_name": "example_tungsten"`
+Example value: `"job_name": "NiFeCr_edsample"`
 
 * **potential_path (string, mandatory)**: Path to directory containing the interatomic potential file. Useful when the potentials are stored in a central directory on your system.  
 Example setting: `"potential_path": "~/Simulations/EAMPotentials/"`
 
 * **potential (string)**: File name of the interatomic potential to be used for this simualation. The potential file should be contained in the **potential_path** directory.  
-Example setting: `"potential": "W_MNB_JPCM17.eam.fs"`
+Example setting: `"potential": "FeNiCr_ArturV3.eam"`
 
 * **scratch_dir (string)**: Path to directory where simulation snapshots will be stored (string). Here, a directory named **job_name** will be created, to which the simulation dump and restart files are written. On an HPC system, this would typically be the scratch directory.  
 Example setting: `"scratch_dir": "/scratch/"`
@@ -102,7 +102,7 @@ Example setting: `"etol": "1e-12"`
 ### Electronic stopping model
 
 * **stoppingfile (string)**: Path to file (relative to **sim_dir**) containing the electronic stopping table for LAMMPS `fix electron/stopping` command. These can be generated from SRIM's stopping tables using the `make_stopping_table.py` script.  
-Example setting: `"stoppingfile": "./stoppingfiles/W-W.dat"` 
+Example setting: `"stoppingfile": "./stoppingfiles/NiFeCr.dat"` 
 
 * **electronic_stopping_threshold (float)**: Minimum kinetic energy (in eV) above which electronic stopping is applied. 
 Example setting: `"electronic_stopping_threshold": 10.0`
