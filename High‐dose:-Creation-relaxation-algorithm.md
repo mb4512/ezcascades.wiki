@@ -125,8 +125,11 @@ Example setting: `"etol": "1e-12"`
 * **maxdpa (float)**: Maximum dose (in cdpa) up to which the simulation is propagated to. CRA iterations are repeated until the specified dose is reached. If the simulation terminates before the dose is reached, the simulation can be started again to continue from its most recent snapshot (make sure you set `"simulation_clear": 0` to prevent starting a fresh run!)  
 Example setting: `"maxdpa": 1.0` 
 
-* **incrementdpa (float)**: Target dose increment (in cdpa) per CRA iteration. This determines the number of Frenkel pairs generated in each iterations; nominally, it is equal to the number of atoms multiplied by `incrementdpa` and rounded down to the next integer. To generate the Frenkel pairs, random atoms in the system are deleted, and new atoms created at random positions in the crystal. New atoms are generated such that no atoms are closer to one another than the setting given in `exclusion_radius` (in units of Angstrom). A too large dose increment will lead to coarse snapshot resolution and non-linear effects, while a too small dose increment will require many iteration steps to reach the target dose.
+* **incrementdpa (float)**: Target dose increment (in cdpa) per CRA iteration. This determines the number of Frenkel pairs generated in each iterations; nominally, it is equal to the number of atoms multiplied by `incrementdpa` and rounded down to the next integer. To generate the Frenkel pairs, random atoms in the system are deleted, and new atoms created at random positions in the crystal. New atoms are generated such that no atoms are closer to one another than the setting given in `exclusion_radius` (in units of Angstrom). This process conserves the abundances of atomic species in the system. A too large dose increment will lead to coarse snapshot resolution and non-linear effects, while a too small dose increment will require many iteration steps to reach the target dose.
 Example setting: `"incrementdpa": 0.005`
+
+* **exclusion_radius (float)**: Exclusion distance (in Angstrom) for inserting of new atoms. This value controls how close newly created atoms are allowed to be inserted to other atoms. For a well-stiffened potential, where no discontinuities are present in the pair-potential and electron densities at small distances, this value can be set as zero. Otherwise, consider a small exclusion distance to avoid unexpected behaviour when atoms are placed too close to one another. 
+Example setting: `"exclusion_radius": 0.25`
 
 ### Simulation cell settings
 
