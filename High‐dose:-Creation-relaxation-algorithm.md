@@ -11,7 +11,7 @@ Example applications are listed below:
 
 ## Features
 
-The `ercra.py` script drives the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps) to simulate the evolution of microstructure under the influence of irradiation, simulated with the Creation Relaxation Algorithm (CRA). In CRA, radiation damage is simulated by displacing randomly chosen atoms to random locations in the system, thereby generating Frenkel pairs. After displacing the atoms, the system is relaxed using the method of conjugate gradients. 
+The `ezcra.py` script drives the [LAMMPS Molecular Dynamics Simulator](https://github.com/lammps/lammps) to simulate the evolution of microstructure under the influence of irradiation, simulated with the Creation Relaxation Algorithm (CRA). In CRA, radiation damage is simulated by displacing randomly chosen atoms to random locations in the system, thereby generating Frenkel pairs. After displacing the atoms, the system is relaxed using the method of conjugate gradients. 
 
 This method is about 50 times faster than collision cascades, allowing for a rapid qualitative exploration of high-dose radiation effects. In this method, Frenkel pairs are directly generated without any cascade heat spike or other thermal annealing effect. The resultant microstructures are therefore particularly dense in defects in manner comparable to irradiation with very low recoil energies (c.f. 2% vacancy content in CRA vs. 0.3% vacancy content with 10keV recoils in tungsten vs. 1% vacancy content with 100eV recoils in tungsten, [see this work](https://doi.org/10.1038/s41598-022-27087-w)).
 
@@ -23,13 +23,13 @@ The script writes regular log and restart files from which the simulation can be
 
 ## Running the code
 
-To start an example CRA simulation in tungsten from the terminal, first ensure that a tungsten EAM potential is available, for example taken from the [NIST Interatomic Potentials repository](https://www.ctcms.nist.gov/potentials/). The following example requires the `W_MNB_JPCM17.eam.fs` potential by [Mason et al. (2017)](https://doi.org/10.1088/1361-648X/aa9776). Then run the script as follows:
+To start an example CRA simulation in tungsten from the terminal, first ensure that a tungsten EAM potential is available, for example taken from the [NIST Interatomic Potentials repository](https://www.ctcms.nist.gov/potentials/). The following example requires the `FeNiCr_ArturV3.eam` potential by [Béland et al. (2017)](https://doi.org/10.1016/j.cpc.2017.05.001) (rename `FeNiCr_ArturV3.eam` to `FeNiCr_ArturV3.eam.alloy` so that the potential type is correctly determined). Then run the script as follows:
 
 ```
-mpirun -n 8 python3 ezcra.py json/example_tungsten.json (TODO)
+mpirun -n 8 python3 ezcra.py json/NiFeCr_cra.json
 ```
 
-As the simulation runs, some output is written to a logfile at `log/example_tungsten.log` (iteration, dose, pxx, pyy, ..., lx, ly, lz). Additionally, dump files are written every few iterations to the scratch directory. When the `simulation_clear` flag is set to zero in `json/example_tungsten.json`, the simulation can be stopped and restarted from the last snapshot. Otherwise, the dump and log files are deleted if the simulation is restarted, leading to a new clean simulation. 
+As the simulation runs, some output is written to a logfile at `log/NiFeCr_cra.log` (iteration, dose, pxx, pyy, ..., lx, ly, lz). Additionally, dump files are written every few iterations to the scratch directory. When the `simulation_clear` flag is set to zero in `json/NiFeCr_cra.json`, the simulation can be stopped and restarted from the last snapshot. Otherwise, the dump and log files are deleted if the simulation is restarted, leading to a new clean simulation. The dose is reported in units of canonical dpa (cdpa).
 
 Job submission files for CRA simulations follow the same principle as for cascade simulations, see the `jobs/example_tungsten.job` script.
 
@@ -40,24 +40,23 @@ Below, we list the relevant files involved in the 'example_tungsten' simulation,
 ```
 ezcascades
 ├── data/
-|   ├── example_tungsten.0.dump   # (output) snapshot after system initialisation/relaxation
-|   ├── example_tungsten.1.dump   # (output) snapshot after 1st CRA iteration
-|   ├── example_tungsten.2.dump   # (output) snapshot after 2nd CRA iteration
+|   ├── NiFeCr_cra.0.dump   # (output) snapshot after system initialisation/relaxation
+|   ├── NiFeCr_cra.5.dump   # (output) snapshot after 2nd CRA iteration
 |   ├── ...                       
-|   └── example_tungsten.restart  # (output) Latest snapshot in data format for restarting the simulation
+|   └── NiFeCr_cra.restart  # (output) Latest snapshot in restart format for restarting the simulation
 ├── diag/                      
-|   ├── example_tungsten.out      # (output) Batch job output file, contains LAMMPS and slurm output
-|   └── example_tungsten.err      # (output) Batch job  error file, contains LAMMPS and slurm errors
+|   ├── NiFeCr_cra.out      # (output) Batch job output file, contains LAMMPS and slurm output
+|   └── NiFeCr_cra.err      # (output) Batch job  error file, contains LAMMPS and slurm errors
 ├── jobs/                       
-|   └── job/example_tungsten.job  # (script) Batch job submission script (TODO)
+|   └── ...                 # (script) Batch job submission scripts
 ├── json/                       
-|   └── example_tungsten.json     # (input) Simulation input script, contains file paths and simulation settings
+|   └── NiFeCr_cra.json     # (input) Simulation input script, contains file paths and simulation settings
 ├── log/                        
-|   ├── example_tungsten.log      # (output) Log file, contains iteration, dose (dpa), energy, pressure, etc., data for each iteration
-└── ezcra.py                      # (script) Python script for running creation relaxation algorithm simulations
+|   ├── NiFeCr_cra.log      # (output) Log file, contains iteration, dose (cdpa), energy, pressure, etc., data for each iteration
+└── ezcra.py                # (script) Python script for running creation relaxation algorithm simulations
 ```
 
-Note that the diagnostic files `diag/example_tungsten.out` and `diag/example_tungsten.err` are only generated if the simulation is submitted as a batch job (`example_tungsten.job`). In that case, the terminal output and error messages generated when running the script are forwarded to these files.
+Note that the diagnostic files `diag/NiFeCr_cra.out` and `diag/NiFeCr_cra.err` are only generated if the simulation is submitted as a batch job. In that case, the terminal output and error messages generated when running the script are forwarded to these files.
 
 ## Input files
 
@@ -73,8 +72,8 @@ Example value: `"job_name": "example_tungsten"`
 * **potential_path (string, mandatory)**: Path to directory containing the interatomic potential file. Useful when the potentials are stored in a central directory on your system.  
 Example setting: `"potential_path": "~/Simulations/EAMPotentials/"`
 
-* **potential (string)**: File name of the interatomic potential to be used for this simualation. The potential file should be contained in the **potential_path** directory.  
-Example setting: `"potential": "W_MNB_JPCM17.eam.fs"`
+* **potential (string)**: File name of the interatomic potential to be used for this simualation. The potential file should be contained in the **potential_path** directory.
+Example setting: `"potential": "FeNiCr_ArturV3.eam.alloy"`
 
 * **scratch_dir (string)**: Path to directory where simulation snapshots will be stored (string). Here, a directory named **job_name** will be created, to which the simulation dump and restart files are written. On an HPC system, this would typically be the scratch directory.  
 Example setting: `"scratch_dir": "/scratch/"`
@@ -107,78 +106,27 @@ Example setting: `"write_data": 0` for no, or `"write_data": 1` for yes
 * **simulation_clear (0 or 1)**: If set to 1, the simulation will begin with deleting all previous snapshots in **scratch_dir**/**job_name**/, clear the log files **sim_dir**/log/**job_name**.log and **sim_dir**/log/**job_name**.pka. This will cause the simulation to start a fresh run. If set to 0, the script will instead look for a restart file (**scratch_dir**/**job_name**/**job_name**.restart) to use as the initial configuration, resume from there, and continue appending to the existing log files, thereby effectively continuing a previous simulation run.  
 Example setting: `"simulation_clear": 0` for continuation, or `"simulation_clear": 1` for new start
 
-* **export_nth (integer)**: Export a dump snapshot every this many cascade iterations. The snapshot will be exported as file **scratch_dir**/**job_name**/**job_name**.\*.dump", where "\*" refers to the cascade iteration. The approximate dose in units of dpa can be calculated by the prduct of the cascade iteration and **incrementdpa**. It can also be obtained from the log file, where cascade iteration and dose are listed. No dump snapshots are exported if this value is 0.  
+* **export_nth (integer)**: Export a dump snapshot every this many CRA iterations. The snapshot will be exported as file **scratch_dir**/**job_name**/**job_name**.\*.dump", where "\*" refers to the CRA iteration. The approximate dose in units of dpa can be calculated by the product of the CRA iteration and **incrementdpa**. It can also be obtained from the log file, where CRA iteration and dose are listed. No dump snapshots are exported if this value is 0.  
 Example setting: `"export_nth": 5`
 
 ### Relaxation settings
 
-* **boxstress (Python dictionary)**: External stress constraints (in GPa) acting on the simulation box. If **temperature** = 0, then the stress is maintained by the method of conjugate gradients after each cascade iteration. If **temperature** > 0.0, then the stress is maintained at all times with a Nose-Hoover barostat. The stress components are represented in LAMMPS format, with the labels "x", "y", "z", "xy", "xz", "yz". If shear components are entered, the simulation box will changed to become triclinic.
+* **boxstress (Python dictionary)**: External stress constraints (in GPa) acting on the simulation box. The stress is maintained by the method of conjugate gradients after each CRA iteration. The stress components are represented in LAMMPS format, with the labels "x", "y", "z", "xy", "xz", "yz". If shear components are entered, the simulation box will changed to become triclinic.
 Example setting: "boxstress": `{"x": 1.0, "xy": -0.2}` for externally applied stresses, `{}` for fixed displacement conditions, `{"x": 0, "y": 0, "z": 0, "xy": 0, "xz": 0, "yz": 0}` for completely free relaxation  
 
-* **runCG (0 or 1)**: Flag whether system is to be relaxed to a local energy minimum after each cascade iteration. If 1, then after completion of a cascade iteration, the atomic velocities are zeroed and the atomic coordinates relaxed using the method of conjugate gradients. Afterwards, depending on the stress constraints on the simulation box (see **boxstress**), another relaxation step may be performed, this time also relaxing box dimensions to reach the given stress constraints. This flag should be 0 if a finite temperature run is performed (**temperature** > 0)!  
-Example setting: `"runCG": 0` for no CG relaxation (finite temperature run), or `"runCG": 1` (athermal run)
-
-* **max_steps (integer)**: Maximum number of conjugate gradient relaxation steps. Some stress constraints may not easily converge. This is to avoid getting stuck. If you do, you may have to play with the relaxation tolerances in the ezcascade.py script.  
+* **max_steps (integer)**: Maximum number of conjugate gradient relaxation steps. Some stress constraints may not easily converge. This is to avoid getting stuck. If you do, you may have to play with the relaxation tolerances in the ezcra.py script.  
 Example setting: `"max_steps": 500000`
 
 * **etol (string)**: Relative energy convergence criterion for conjugate gradient relaxation.  
 Example setting: `"etol": "1e-12"`
 
-### Recoil spectrum settings
-
-* **PKAfile (string)**: Path to file (relative to **sim_dir**) containing a set of recoil energies (in eV) representative of the irradiation. Recoil energies for ion irradiation of a given material can, for example, be exported from SRIM's COLLISIONS.txt file. For monoenergetic recoils, the file can contain a single line with the specified recoil energy. Cascade recoil energies are randomly drawn (with replacement) from the entries in this file until the specified dose increment (**incrementdpa**) is reached.  
-Example setting: `"PKAfile": "./pkafiles/100.0eV.pka"`
-
-* **PKAmin (float)**: Minimum recoil energy (in eV) to accept. Any drawn recoil energy below this value will be discarded. Typical choices for this value may be the materials-dependent minimum displacement threshold energy. This is used to avoid simulating sub-threshold damage events, which are far more common than damage-generating events, especially so for ion irradiation. If sub-threshold events are of interest, be aware that the notion of dose in dpa is not particularly well defined for very low displacement energies. The reported dose in dpa may not reflect a genuine quantity of interest, as here we compute it using the NRT formula *without* the typical cutoff at the displacement threshold energy.    
-Example setting: `"PKAmin": 50.0` 
-
-* **PKAmax (float)**: Maximum recoil energy (in eV) to consider. Any drawn recoil energy above this value will be discarded. This is used to avoid simulating the very rare but highly energetic MeV+ cascades that do not fit into the simulation box. Typical choices for this value may be the materials-dependent cascade fragmentation energy.  
-Example setting: `"PKAmax": 100000.00` 
-
-* **edavg (float)**: Average displacement threshold energy (in eV) for computing the NRT dose. This value should be adjusted depending on the material.  
-Example setting: `"edavg": 90.0`
-
-### Electronic stopping model
-
-* **stoppingfile (string)**: Path to file (relative to **sim_dir**) containing the electronic stopping table for LAMMPS `fix electron/stopping` command. These can be generated from SRIM's stopping tables using the `make_stopping_table.py` script.  
-Example setting: `"stoppingfile": "./stoppingfiles/W-W.dat"` 
-
-* **electronic_stopping_threshold (float)**: Minimum kinetic energy (in eV) above which electronic stopping is applied. 
-Example setting: `"electronic_stopping_threshold": 10.0`
-
 ### Irradiation dose settings
 
-* **maxdpa (float)**: Maximum dose (in dpa) up to which the simulation is propagated to. Cascade iterations are repeated until the specified dose is reached. If the simulation terminates before the dose is reached, the simulation can be started again to continue from its most recent snapshot (make sure you set `"simulation_clear": 0` to prevent starting a fresh run!)  
+* **maxdpa (float)**: Maximum dose (in cdpa) up to which the simulation is propagated to. CRA iterations are repeated until the specified dose is reached. If the simulation terminates before the dose is reached, the simulation can be started again to continue from its most recent snapshot (make sure you set `"simulation_clear": 0` to prevent starting a fresh run!)  
 Example setting: `"maxdpa": 1.0` 
 
-* **incrementdpa (float)**: Target dose increment (in dpa) per cascade iteration. In each cascade iteration, recoil energies are randomly drawn from the recoil energy file (see **PKAfile**) until the specified dose increment is reached, within a tolerance of ±20%. The tolerance increases by ±10% each time the specified dose increment could not be reached within its tolerance (resetting back to 20% for each new cascade iteration). The recoil energies are then applied to random atoms in the system, spaced apart sufficiently far for their heatspikes not to overlap. A too large dose increment will lead to significant heating of the system, while a too small dose increment will require many iteration steps to reach the target dose.  
-Example setting: `"incrementdpa": 0.0002`
-
-### Thermostat and Barostat settings
-
-* **temperature (float)**: Thermostat temperature (in Kelvin) at which the simulation is maintained. The thermostat is a Langevin thermostat, acting on atoms with a temperature below **melting_temperature**. This is to avoid applying the damping term, which is essentially an
-approximate representation of electron−phonon coupling in the low ionic velocity limit (https://doi.org10.1088/0953-8984/27/14/145401), to atoms that are likely to be in a molten environment (where electronic conductivity should be close to zero) or part of a collision cascade in the ballistic phase (where the high ionic velocity limit should apply).  
-Example setting: `"temperature": 300.0` 
-
-* **thermalisation_time (float)**: Thermalisation time (in ps) for the system. If **temperature** > 0.0, then the system will be thermalised before the very first cascade iteration. This time should be long enough to let the system equilibrate.  
-Example setting: `"thermalisation_time": 50.0`
-
-* **melting_temperature (float)**: Approximate melting temperature (in Kelvin) of the material. Atoms with temperature above **melting_temperature** are not subjected to the Langevin thermostat. This temperature is also used to estimate the size of the cascade heat spike, which is used to ensure that atomic recoils are not placed too close together.  
-Example setting: `"melting_temperature": 2000.0`
-
-* **langevin_damping_time (float)**: Dampening time (in ps) for the Langevin thermostat acting on slow atoms. This number should be chosen to appoximately represent the electron−phonon coupling timescale (https://doi.org10.1088/0953-8984/27/14/145401).  
-Example setting: `"langevin_damping_time": 5.0` 
-
-* **barostat_damping_time (float)**: Dampening time (in ps) for the Nose-Hoover thermostat. In thermal simulations (**temperature** > 0.0), the barostat is used to maintain the simulation box stress constraints.  
-Example setting: `"barostat_damping_time": 50.0`
-
-### Cascade iteration completion criteria 
-
-* **maxtemperature (float)**: Maximum system temperature (in Kelvin) before the cascade iteration is permitted to be terminated. This parameter can be used to ensure that the system cools down to a specified maximum temperature before the next cascade iteration. This number should not be lower than **temperature**, otherwise the cascade iteration is unlikely to complete. Set this number to a very large value to strictly progress to the next cascade iteration after a set amount of propagation time (**minruntime**). Only when the cascade propagation time exceeds **minruntime** and the system temperature subceeds **maxtemperature** will the next cascade iteration be initialised.  
-Example setting: `"maxtemperature": 10000000.0` 
-
-* **minruntime (float)**: Maximum time (in ps) that each cascade iteration is propagated for. This parameter is used to ensure that each cascade iteration progresses for a set amount of time (with a very minor degree of variability due to the use an adaptive time-step). Only when the cascade propagation time exceeds **minruntime** and the system temperature subceeds **maxtemperature** will the next cascade iteration be initialised.  
-Example setting: `"minruntime": 10.0`
+* **incrementdpa (float)**: Target dose increment (in cdpa) per CRA iteration. This determines the number of Frenkel pairs generated in each iterations; nominally, it is equal to the number of atoms multiplied by `incrementdpa` and rounded down to the next integer. To generate the Frenkel pairs, random atoms in the system are deleted, and new atoms created at random positions in the crystal. New atoms are generated such that no atoms are closer to one another than the setting given in `exclusion_radius` (in units of Angstrom). A too large dose increment will lead to coarse snapshot resolution and non-linear effects, while a too small dose increment will require many iteration steps to reach the target dose.
+Example setting: `"incrementdpa": 0.005`
 
 ### Simulation cell settings
 
